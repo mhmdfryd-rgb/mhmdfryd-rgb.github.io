@@ -82,7 +82,7 @@ h2:after{content:"";display:block;width:64px;height:1px;margin:8px auto 0;backgr
 .form{background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:18px}
 input,select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin:4px 0}
 input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.row{display:flex;justify-content:space-between;padding:2px 0}
+.row{display:flex;justify-content:space-between;gap:14px;padding:2px 0}
 .tot{font-weight:700;font-size:20px;border-top:1px dashed var(--line);margin-top:6px;padding-top:8px}
 .send{display:grid;gap:10px;margin-top:12px}
 .send button{font:inherit;font-weight:700;padding:14px;border:0;border-radius:14px;color:#fff;cursor:pointer;font-size:17px}
@@ -216,9 +216,9 @@ footer{text-align:center;color:var(--mut);padding:30px 16px;font-size:14px}
         <div class="err" id="err" role="alert"></div>
         <div class="send"><button class="ms" id="ms">إرسال الطلب على ماسنجر</button></div>
         <p class="fine sendnote">لما تدوس هيتنسخ طلبك تلقائي وتفتح المحادثة، الصقه فيها وابعته.</p>
-        <p class="fine cpnote">لو طلبك ما اتنسخش تلقائي، اضغط هنا وانسخه بنفسك:</p>
+        <div id="bk" hidden><p class="fine cpnote">لو طلبك ما اتنسخش تلقائي، اضغط هنا وانسخه بنفسك:</p>
       <button class="cpbtn" id="cp" type="button">نسخ الطلب</button>
-      <textarea id="ta" class="ta" readonly hidden rows="7" aria-label="نص الطلب"></textarea>
+      <textarea id="ta" class="ta" readonly hidden rows="7" aria-label="نص الطلب"></textarea></div>
       <button class="linkbtn" id="clear" type="button">مسح الاختيارات والبدء من جديد</button>
       </div>
     </section>
@@ -270,7 +270,7 @@ function calc(){qty=cq.reduce(function(a,b){return a+b},0);var free=isFree(qty),
   $("sub").textContent=sub+" جنيه";
   $("ship").textContent=free?"مجاني":(g?s+" جنيه":"اختر المحافظة");$("bt").textContent=qty?tot+" جنيه":"0 جنيه";$("bl").textContent=qty&&!g&&!free?"قبل الشحن":"الإجمالي";$("total").textContent=tot+" جنيه";save()}
 $("gov").onchange=calc;load();calc();
-$("clear").onclick=function(){cq=cq.map(function(){return 0});calc()};
+$("clear").onclick=function(){cq=cq.map(function(){return 0});copyFailed=false;$("bk").hidden=true;$("ta").hidden=true;$("ms").lastChild.nodeValue="إرسال الطلب على ماسنجر";$("err").textContent="";calc()};
 function msg(){var g=$("gov").value,free=isFree(qty),s=free?0:CFG.shipping[g],sub=CFG.price*qty,m="السلام عليكم، حابب أطلب من "+CFG.name+":";
   m+="\nالفواحة:\n"+cq.map(function(n,k){return n?"- "+CFG.colors[k][0]+" × "+n:""}).filter(Boolean).join("\n");
   return m+"\nالمحافظة: "+g+"\nسعر الفواحة: "+sub+" جنيه\nالشحن: "+(free?"مجاني (عرض 10 قطع أو أكتر)":s+" جنيه")+"\nالإجمالي: "+(sub+s)+" جنيه (الدفع عند الاستلام)"}
@@ -279,15 +279,15 @@ function ok(){var e="";$("err").classList.remove("info");
   else if(!$("gov").value)e="اختر المحافظة";
   $("err").textContent=e;return!e}
 function rw(l,v,c){var r=document.createElement("div");r.className="row"+(c?" "+c:"");var a=document.createElement("span"),b=document.createElement("span");a.textContent=l;b.textContent=v;r.appendChild(a);r.appendChild(b);return r}
-function send(){var url="https://m.me/"+CFG.messenger,t=msg();
-  function go(){window.location.href=url}
-  var e=$("err");e.classList.add("info");e.textContent="تم نسخ طلبك ✅ الصقه في المحادثة وابعته";
-  try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){setTimeout(go,700)},function(){fallbackCopy(t);setTimeout(go,700)})}
-    else{fallbackCopy(t);setTimeout(go,700)}
-  }catch(x){fallbackCopy(t);setTimeout(go,700)}
-}
-$("ms").onclick=function(){if(ok())send()};
+var copyFailed=false,MS_URL="https://m.me/"+CFG.messenger;
+function showBackup(t){var e=$("err"),ta=$("ta");$("bk").hidden=false;ta.hidden=false;ta.value=t;e.classList.add("info");
+  e.textContent="ما قدرناش ننسخ تلقائي. انسخ الطلب من الصندوق اللي تحت (اضغط مطوّلًا واختار نسخ)، وبعدين دوس \"فتح ماسنجر\"";
+  copyFailed=true;$("ms").lastChild.nodeValue="فتح ماسنجر";try{ta.focus();ta.select()}catch(x){}}
+function send(){var t=msg(),e=$("err");
+  copyText(t,function(done){
+    if(done){e.classList.add("info");e.textContent="تم نسخ طلبك ✅ الصقه في المحادثة وابعته";setTimeout(function(){window.location.href=MS_URL},700)}
+    else showBackup(t)})}
+$("ms").onclick=function(){if(!ok())return;if(copyFailed){window.location.href=MS_URL}else send()};
 function fallbackCopy(t){var done=false;try{var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);done=!!document.execCommand("copy");document.body.removeChild(a)}catch(e){}return done}
 function copyText(t,cb){function fb(){cb(fallbackCopy(t))}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb(true)},fb)}else fb()}catch(x){fb()}}
