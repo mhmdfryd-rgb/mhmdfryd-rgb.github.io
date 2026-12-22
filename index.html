@@ -274,7 +274,7 @@ if($("d4"))$("d4").textContent="لو طلبت "+CFG.doubleFrom+" قطع أو أ�
 $("gov").onchange=calc;load();calc();
 function msg(){var g=$("gov").value,gift=giftOf(qty),s=CFG.shipping[g],sub=CFG.price*qty,m="";
   m+=cq.map(function(n,k){return n?"- "+CFG.colors[k][0]+" × "+n+(gift>0?" (+"+n+" هدية)":""):""}).filter(Boolean).join("\n");
-  return m+"\nالمحافظة: "+g+"\nالفواحات: "+sub+" جنيه\nالشحن: "+s+" جنيه\nالإجمالي: "+(sub+s)+" جنيه"+(gift>0?"\n("+qty+" مدفوعة + "+gift+" هدية مجانًا = "+(qty+gift)+" قطع)":"")}
+  return m+"\nالمحافظة: "+g+"\nالفواحات: "+sub+" جنيه\nالشحن: "+s+" جنيه\nالإجمالي: "+(sub+s)+" جنيه"+(gift>0?"\n("+qty+" مدفوعة + "+gift+" هدية مجانًا = "+(qty+gift)+")":"")}
 function ok(){var e="";$("err").classList.remove("info");
   if(!qty)e="اختر الفواحة أولاً";
   else if(!$("gov").value)e="اختر المحافظة";
