@@ -264,7 +264,7 @@ function calc(){qty=cq.reduce(function(a,b){return a+b},0);var gift=giftOf(qty),
   cq.forEach(function(n,k){if(n)d.push(CFG.colors[k][0]+" × "+n)});
   [$("clist2")].forEach(function(L){Array.prototype.forEach.call(L.children,function(r,k){r.classList.toggle("on",cq[k]>0);r.querySelector(".st span").textContent=cq[k]})});
   $("pc").textContent=d.length?d.join("، "):"لم تُختر بعد";
-  var wt=gift>0?"تم تفعيل عرض الضعف 🎉 هتدفع "+sub+" جنيه\nواستلم "+all+" قطع، "+gift+" هدية مجانًا":(qty?"فاضل "+fw(CFG.doubleFrom-qty)+" ويتضاعف عددك هدية مجانًا 🎁":"اختار "+fw(CFG.doubleFrom)+" أو أكتر من العداد والعدد يتضاعف هدية مجانًا 🎁");
+  var wt=gift>0?"تم تفعيل عرض الضعف 🎉 هتدفع "+sub+" جنيه\n("+qty+" مدفوعة + "+gift+" هدية مجانًا = "+all+")":(qty?"فاضل "+fw(CFG.doubleFrom-qty)+" ويتضاعف عددك هدية مجانًا 🎁":"اختار "+fw(CFG.doubleFrom)+" أو أكتر من العداد والعدد يتضاعف هدية مجانًا 🎁");
   Array.prototype.forEach.call(document.querySelectorAll("#co .wh"),function(w){w.classList.toggle("on",gift>0);w.textContent=wt});
   $("sub").textContent=sub+" جنيه"+(gift>0?" (هتستلم "+all+" قطع)":"");
   $("ship").textContent=g?s+" جنيه":"اختر المحافظة";$("total").textContent=tot+" جنيه";save()}
