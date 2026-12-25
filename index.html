@@ -166,11 +166,13 @@ footer{text-align:center;color:var(--mut);padding:30px 16px;font-size:14px}
 h1.sub{margin:8px 0 4px;color:var(--gold);font-size:26px;text-align:center}
 
 .desc{max-width:420px;margin:20px auto 4px;padding:0 20px;text-align:center;font-size:17px;line-height:1.7;color:#3b3b3b}.desc b{color:#1a1a1a}
+
+#co .wh{white-space:pre-line}
 </style>
 </head>
 <body>
 <header class="hero">
-  <p class="desc"><b>فواحة بفكرة جديدة من الخشب</b><br>املاها بالزيت العطري اللي على ذوقك<br>والخشب بيحتفظ بالريحة وينشرها في المكان لفترة طويلة</p>
+  <p class="desc"><b>منتج جديد فواحة مصنوعة من الخشب</b><br>من مميزات الخشب إن بيحتفظ بالعطر لوقت أطول<br>سهلة التعبئة وسعتها من الداخل 8 جرام<br>وبيعاد تعبئتها لما العطر بيخلص منها<br><br>ممكن تتعلق فى البيت أو السيارة<br>بتدى جو مريح وهادئ وبتنشر أجواء الحب فى المكان<br><br>فى منها ألوان متعددة وبتتعبى بأى نوع عطر محبب ليك<br><b>إختار اللون والعدد</b></p>
   
   
 </header>
@@ -255,7 +257,7 @@ function calc(){qty=cq.reduce(function(a,b){return a+b},0);var gift=giftOf(qty),
   cq.forEach(function(n,k){if(n)d.push(CFG.colors[k][0]+" × "+n)});
   [$("clist2")].forEach(function(L){Array.prototype.forEach.call(L.children,function(r,k){r.classList.toggle("on",cq[k]>0);r.querySelector(".st span").textContent=cq[k]})});
   $("pc").textContent=d.length?d.join("، "):"لم تُختر بعد";
-  var wt=qty>=CFG.doubleFrom?"تم تفعيل خصم 33%  هتدفع "+sub+" جنيه بدل "+(CFG.price*qty)+" جنيه":(qty?"فاضل "+fw(CFG.doubleFrom-qty)+" وهتحصل على خصم 33%":"اختار "+fw(CFG.doubleFrom)+" أو أكثر وهتحصل على خصم 33%، الفواحة هاتكون بـ20ج فقط بدل 30ج");
+  var wt=qty>=CFG.doubleFrom?"تم تفعيل خصم 33%  هتدفع "+sub+" جنيه بدل "+(CFG.price*qty)+" جنيه":(qty?"فاضل "+fw(CFG.doubleFrom-qty)+" وهتحصل على خصم 33%":"الفواحة بـ30 جنيه فقط\nولو اختارت 12 فواحة أو أكتر هتحصل على خصم 33%\nالفواحة هاتكون بـ20 بدل 30");
   Array.prototype.forEach.call(document.querySelectorAll("#co .wh"),function(w){w.classList.toggle("on",gift>0);w.textContent=wt});
   $("sub").textContent=sub+" جنيه"+(qty>=CFG.doubleFrom?" (خصم 33%)":"");
   $("ship").textContent=g?s+" جنيه":"اختر المحافظة";$("total").textContent=tot+" جنيه";save()}
@@ -301,5 +303,6 @@ function mark(){[].forEach.call(d.children,function(b,j){L.children[map[j]].clas
 new MutationObserver(mark).observe(d,{subtree:true,attributes:true,attributeFilter:["class"]});mark()})();</script>
 <script>function toGov(g){return g.indexOf("ال")===0?"لل"+g.slice(2):"ل"+g}
 (function(){var s=document.getElementById("gov"),l=document.getElementById("shl");function u(){l.textContent=s.value?"الشحن "+toGov(s.value):"الشحن"}s.addEventListener("change",u);u()})();</script>
+<script>addEventListener("load",function(){var c=document.querySelector(".car");if(!c)return;var r=c.children[2].getBoundingClientRect(),p=c.getBoundingClientRect();c.scrollBy({left:r.left+r.width/2-p.left-p.width/2,behavior:"instant"})});</script>
 </body>
 </html>
