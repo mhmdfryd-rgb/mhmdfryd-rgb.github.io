@@ -170,7 +170,7 @@ h1.sub{margin:8px 0 4px;color:var(--gold);font-size:26px;text-align:center}
 </head>
 <body>
 <header class="hero">
-  <p class="desc"><b>فكرة جديدة من الخشب الطبيعي 🌿</b><br>املاها بالزيت العطري اللي على ذوقك، والخشب بيحتفظ بالريحة وينشرها في المكان لوقت طويل</p>
+  <p class="desc"><b>فواحة بفكرة جديدة من الخشب</b><br>املاها بالزيت العطري اللي على ذوقك<br>والخشب بيحتفظ بالريحة وينشرها في المكان لفترة طويلة</p>
   
   
 </header>
@@ -255,7 +255,7 @@ function calc(){qty=cq.reduce(function(a,b){return a+b},0);var gift=giftOf(qty),
   cq.forEach(function(n,k){if(n)d.push(CFG.colors[k][0]+" × "+n)});
   [$("clist2")].forEach(function(L){Array.prototype.forEach.call(L.children,function(r,k){r.classList.toggle("on",cq[k]>0);r.querySelector(".st span").textContent=cq[k]})});
   $("pc").textContent=d.length?d.join("، "):"لم تُختر بعد";
-  var wt=qty>=CFG.doubleFrom?"تم تفعيل خصم 33%  هتدفع "+sub+" جنيه بدل "+(CFG.price*qty)+" جنيه":(qty?"فاضل "+fw(CFG.doubleFrom-qty)+" ويتفعل خصم 33%":"اختار "+fw(CFG.doubleFrom)+" أو أكثر ويتفعل خصم 33%، القطعة هاتكون بـ20ج فقط بدل 30ج");
+  var wt=qty>=CFG.doubleFrom?"تم تفعيل خصم 33%  هتدفع "+sub+" جنيه بدل "+(CFG.price*qty)+" جنيه":(qty?"فاضل "+fw(CFG.doubleFrom-qty)+" وهتحصل على خصم 33%":"اختار "+fw(CFG.doubleFrom)+" أو أكثر وهتحصل على خصم 33%، الفواحة هاتكون بـ20ج فقط بدل 30ج");
   Array.prototype.forEach.call(document.querySelectorAll("#co .wh"),function(w){w.classList.toggle("on",gift>0);w.textContent=wt});
   $("sub").textContent=sub+" جنيه"+(qty>=CFG.doubleFrom?" (خصم 33%)":"");
   $("ship").textContent=g?s+" جنيه":"اختر المحافظة";$("total").textContent=tot+" جنيه";save()}
