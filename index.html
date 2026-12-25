@@ -188,7 +188,7 @@ h1.sub{margin:8px 0 4px;color:var(--gold);font-size:26px;text-align:center}
         <select id="gov" aria-label="المحافظة"></select>
         <div class="row"><span>الفواحات</span><span id="sub"></span></div>
         
-        <div class="row"><span>الشحن</span><span id="ship"></span></div>
+        <div class="row"><span id="shl">الشحن</span><span id="ship"></span></div>
         <div class="row tot"><span>الإجمالي</span><span id="total"></span></div>
         <div class="err" id="err" role="alert"></div>
         <div class="send"><button class="ms" id="ms">إرسال الطلب على ماسنجر</button></div>
@@ -263,7 +263,7 @@ if($("d4"))$("d4").textContent="لو طلبت "+CFG.doubleFrom+" أو أكثر �
 $("gov").onchange=calc;load();calc();
 function msg(){var g=$("gov").value,gift=giftOf(qty),s=CFG.shipping[g],sub=subOf(qty),m="";
   m+=cq.map(function(n,k){return n?"- "+CFG.colors[k][0]+" × "+n:""}).filter(Boolean).join("\n");
-  return m+"\nالمحافظة: "+g+"\nالفواحات: "+sub+" جنيه\nالشحن: "+s+" جنيه\nالإجمالي: "+(sub+s)+" جنيه"+(qty>=CFG.doubleFrom?"\n(خصم 33% بدل "+(CFG.price*qty)+" جنيه)":"")}
+  return "السلام عليكم، طلبى هو:\n"+m+"\nالفواحات: "+sub+" جنيه\nالشحن "+toGov(g)+": "+s+" جنيه\nالإجمالي: "+(sub+s)+" جنيه"+(qty>=CFG.doubleFrom?"\n(خصم 33% بدل "+(CFG.price*qty)+" جنيه)":"")}
 function ok(){var e="";$("err").classList.remove("info");
   if(!qty)e="اختر الفواحة أولاً";
   else if(!$("gov").value)e="اختر المحافظة";
@@ -297,5 +297,7 @@ map.forEach(function(c,j){L.children[c].style.order=j});
 L.addEventListener("click",function(e){var r=e.target.closest(".crow");if(r)d.children[map.indexOf([].indexOf.call(L.children,r))].click()});
 function mark(){[].forEach.call(d.children,function(b,j){L.children[map[j]].classList.toggle("pv",b.classList.contains("on"))})}
 new MutationObserver(mark).observe(d,{subtree:true,attributes:true,attributeFilter:["class"]});mark()})();</script>
+<script>function toGov(g){return g.indexOf("ال")===0?"لل"+g.slice(2):"ل"+g}
+(function(){var s=document.getElementById("gov"),l=document.getElementById("shl");function u(){l.textContent=s.value?"الشحن "+toGov(s.value):"الشحن"}s.addEventListener("change",u);u()})();</script>
 </body>
 </html>
