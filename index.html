@@ -176,6 +176,14 @@ html,body,header,main,footer,section,.wrap,.carwrap,.car{background:#10331f!impo
 
 .desc,.desc b,#co .wh,#co .wh.on,#how,#how *:not(img),footer,footer *{color:#fff!important}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2261151337766760');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2261151337766760&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <header class="hero">
@@ -223,6 +231,7 @@ html,body,header,main,footer,section,.wrap,.carwrap,.car{background:#10331f!impo
   </section>
 
 </main>
+<div style="text-align:center;padding:24px 16px 4px"><a id="help" href="https://m.me/mfrydsalh" target="_blank" rel="noopener" style="display:inline-block;background:#1877f2;color:#fff;text-decoration:none;font-weight:700;padding:14px 34px;border-radius:14px">المساعدة والدعم</a></div>
 <footer>© فواحة.com</footer>
 
 <script>
@@ -313,5 +322,8 @@ function mid(){if(used||!c.clientWidth)return;var r=c.children[2].getBoundingCli
 ["touchstart","pointerdown","wheel","keydown"].forEach(function(t){addEventListener(t,function(){used=true},{capture:true,passive:true})});
 mid();addEventListener("load",mid);[100,400,1000,2000].forEach(function(t){setTimeout(mid,t)});
 if(window.ResizeObserver)new ResizeObserver(mid).observe(c)})();</script>
+<script>addEventListener("click",function(e){if(!e.target.closest("#ms")||!window.fbq)return;
+var n=0;document.querySelectorAll("#clist2 [data-d='1']").forEach(function(b){var t=b.closest(".crow").innerText.match(/\d+/);n+=t?+t[0]:0});
+if(n&&document.getElementById("gov").value)fbq("track","Contact")},true);</script>
 </body>
 </html>
