@@ -324,6 +324,6 @@ mid();addEventListener("load",mid);[100,400,1000,2000].forEach(function(t){setTi
 if(window.ResizeObserver)new ResizeObserver(mid).observe(c)})();</script>
 <script>addEventListener("click",function(e){if(!e.target.closest("#ms")||!window.fbq)return;
 var n=0;document.querySelectorAll("#clist2 [data-d='1']").forEach(function(b){var t=b.closest(".crow").innerText.match(/\d+/);n+=t?+t[0]:0});
-if(n&&document.getElementById("gov").value)fbq("track","Contact")},true);</script>
+if(n&&document.getElementById("gov").value){fbq("track","Contact");fbq("track","InitiateCheckout")}},true);</script>
 </body>
 </html>
